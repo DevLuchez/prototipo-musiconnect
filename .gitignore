@@ -45,3 +45,6 @@ Thumbs.db
 
 # ─── Contexto local do Claude Code (só nesta máquina) ─────────────────────────
 CLAUDE.md
+
+# ─── Backups automáticos do draw.io ───────────────────────────────────────────
+*.bkp

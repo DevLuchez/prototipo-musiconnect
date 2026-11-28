@@ -545,80 +545,64 @@ O MusiConnect adota uma arquitetura cliente-servidor: um aplicativo Android em F
 O diagrama de contexto apresenta o sistema como um todo, as pessoas que o utilizam e os sistemas externos com os quais se comunica.
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    fontSize: 15px
+    lineColor: "#6B6B76"
+    textColor: "#7A7A85"
+    edgeLabelBackground: "#FFFFFF"
+    nodeTextColor: "#7A7A85"
+    titleColor: "#7A7A85"
+  themeCSS: ".edgeLabel, .edgeLabel p, .edgeLabel span, .labelBkg { background-color: transparent !important; color: #7A7A85 !important; } .edgeLabel rect { fill: transparent !important; }"
+  flowchart:
+    curve: basis
+    nodeSpacing: 22
+    rankSpacing: 60
+    padding: 14
+    wrappingWidth: 320
+---
 flowchart TB
-    musico["<b>Músico</b><br/>[Pessoa]<br/>Estudante ou profissional de música,<br/>visitante ou cadastrado"]
-    sistema["<b>MusiConnect</b><br/>[Sistema]<br/>Reúne oportunidades musicais, calcula a<br/>compatibilidade com o perfil e mapeia<br/>as instituições musicais"]
+    musico(["<b>Músico</b><br/>estudante ou profissional de música,<br/>visitante ou cadastrado"])
+    sistema["<b>MusiConnect</b><br/>reúne oportunidades musicais, calcula a<br/>compatibilidade com o perfil e mapeia<br/>as instituições musicais"]
 
-    fontes["<b>Fontes de oportunidades</b><br/>[Sistema externo]<br/>Musical Chairs, WFIMC, Revista CONCERTO,<br/>SCAR e FEMUSC"]
-    gemini["<b>Google Gemini</b><br/>[Sistema externo]<br/>Interpretação dos editais"]
-    osm["<b>OpenStreetMap</b><br/>[Sistema externo]<br/>Instituições (QLever) e<br/>localização de cidades (Nominatim)"]
-    validacao["<b>MusicBrainz e Wikidata</b><br/>[Sistemas externos]<br/>Validação e sites das instituições"]
-    firebase["<b>Firebase</b><br/>[Sistema externo]<br/>Notificações, métricas de uso e falhas"]
-    resend["<b>Resend</b><br/>[Sistema externo]<br/>Envio de e-mails"]
-    maps["<b>Google Maps e GeoNames</b><br/>[Sistemas externos]<br/>Mapa e listas de países, estados e cidades"]
+    subgraph dados["Coleta e tratamento dos dados"]
+        fontes["<b>Fontes de oportunidades</b><br/>Musical Chairs, WFIMC, Revista<br/>CONCERTO, SCAR e FEMUSC"]
+        gemini["<b>Google Gemini</b><br/>interpretação dos editais"]
+        osm["<b>OpenStreetMap</b><br/>instituições (QLever) e localização<br/>de cidades e instituições (Nominatim)"]
+        validacao["<b>MusicBrainz e Wikidata</b><br/>validação e sites das instituições"]
+    end
 
-    musico -- "Consulta oportunidades, mapa e match" --> sistema
-    sistema -- "Coleta editais" --> fontes
-    sistema -- "Envia o texto dos editais" --> gemini
-    sistema -- "Obtém instituições e coordenadas" --> osm
-    sistema -- "Valida instituições" --> validacao
-    sistema -- "Envia notificações e registra métricas" --> firebase
-    sistema -- "Envia e-mails de confirmação e de senha" --> resend
-    sistema -- "Exibe o mapa e as listas de localidades" --> maps
-    resend -. "E-mails" .-> musico
-    firebase -. "Notificações" .-> musico
+    subgraph comunicacao["Comunicação e distribuição"]
+        resend["<b>Resend</b><br/>e-mails de confirmação e de senha"]
+        firebase["<b>Firebase</b><br/>notificações, métricas de uso e falhas"]
+        github["<b>GitHub Releases</b><br/>APK e versão mais recente do app"]
+    end
+
+    maps["<b>Google Maps e GeoNames</b><br/>mapa e listas de países,<br/>estados e cidades"]
+
+    musico -- "consulta oportunidades,<br/>mapa e match" --> sistema
+    sistema -- "coleta, interpreta, localiza<br/>e valida os dados" --> dados
+    sistema -- "envia e-mails e notificações,<br/>registra métricas e consulta a versão" --> comunicacao
+    sistema -- "exibe o mapa e<br/>as localidades" --> maps
+    musico -. "recebe e-mails e notificações<br/>e baixa o APK" .- comunicacao
 
     classDef pessoa fill:#D81B60,stroke:#8E0E3E,color:#fff
-    classDef principal fill:#F8BBD0,stroke:#D81B60,color:#000
-    classDef externo fill:#E0E0E0,stroke:#757575,color:#000
+    classDef principal fill:#FCE4EF,stroke:#D81B60,color:#1F1F24
+    classDef ext fill:#F4F2F5,stroke:#BDB6BE,color:#1F1F24
     class musico pessoa
     class sistema principal
-    class fontes,gemini,osm,validacao,firebase,resend,maps externo
+    class fontes,gemini,osm,validacao,resend,firebase,github,maps ext
+    style dados fill:none,stroke:#D9D3D9
+    style comunicacao fill:none,stroke:#D9D3D9
 ```
 
 #### Nível 2: Contêineres
 
-O diagrama de contêineres detalha as unidades executáveis do sistema e a comunicação entre elas. Em produção, o banco de dados, a API e o servidor web são executados em contêineres Docker, orquestrados pelo Docker Compose em um servidor virtual privado (VPS) da Hostinger.
+O diagrama de contêineres detalha as unidades executáveis do sistema e a comunicação entre elas. Em produção, o banco de dados, a API e o servidor web são executados em contêineres Docker, orquestrados pelo Docker Compose em um servidor virtual privado (VPS) da Hostinger, protegido por firewall. O agendador é executado no mesmo processo da API e chama os sistemas externos automaticamente, nos horários das rotinas diárias; a API os chama sob demanda, em resposta às ações do usuário. Cada elemento indica, em rosa, o arquivo do código-fonte que o implementa. Clique na imagem para ampliá-la.
 
-```mermaid
-flowchart TB
-    musico["<b>Músico</b><br/>[Pessoa]"]
-
-    subgraph vps["Servidor virtual privado (Hostinger) — Docker Compose"]
-        caddy["<b>Servidor web</b><br/>[Caddy 2]<br/>HTTPS automático e proxy reverso"]
-        site["<b>Site</b><br/>[HTML estático]<br/>Apresentação do projeto, download do APK,<br/>política de privacidade e links dos e-mails"]
-        api["<b>API REST</b><br/>[Python 3.12, FastAPI]<br/>Autenticação, oportunidades, match,<br/>mapa, favoritos e notificações"]
-        agendador["<b>Agendador</b><br/>[APScheduler, no processo da API]<br/>ETL às 00h, coleta às 06h,<br/>notificações às 09h"]
-        db[("<b>Banco de dados</b><br/>[PostgreSQL 16 + PostGIS]<br/>Usuários, oportunidades,<br/>instituições e favoritos")]
-    end
-
-    app["<b>Aplicativo</b><br/>[Flutter, Dart — MVVM]<br/>Interface Android"]
-    externos["<b>Sistemas externos</b><br/>Fontes, Gemini, OpenStreetMap,<br/>MusicBrainz, Wikidata e Resend"]
-    firebase["<b>Firebase</b><br/>[Cloud Messaging, Analytics, Crashlytics]"]
-    maps["<b>Google Maps e GeoNames</b>"]
-
-    musico -- "Usa" --> app
-    musico -- "Baixa o APK" --> site
-    app -- "HTTPS/JSON" --> caddy
-    caddy -- "api.musiconnect.app.br" --> api
-    caddy -- "musiconnect.app.br" --> site
-    api -- "SQL" --> db
-    agendador -- "SQL" --> db
-    agendador -- "HTTPS" --> externos
-    api -- "HTTPS (e-mails)" --> externos
-    agendador -- "Envia notificações" --> firebase
-    firebase -. "Notificações" .-> app
-    externos -. "E-mails (Resend)" .-> musico
-    app -- "Métricas e falhas" --> firebase
-    app -- "Mapa e localidades" --> maps
-
-    classDef pessoa fill:#D81B60,stroke:#8E0E3E,color:#fff
-    classDef container fill:#F8BBD0,stroke:#D81B60,color:#000
-    classDef externo fill:#E0E0E0,stroke:#757575,color:#000
-    class musico pessoa
-    class caddy,site,api,agendador,db,app container
-    class externos,firebase,maps externo
-```
+<a href="docs/diagramas/arquitetura-conteineres.svg"><img src="docs/diagramas/arquitetura-conteineres.svg" width="100%" alt="Diagrama de contêineres do MusiConnect: aplicativo, VPS Hostinger com Docker Compose (Caddy, site, API com agendador e banco PostgreSQL/PostGIS) e sistemas externos chamados pelo servidor e pelo aplicativo"></a>
 
 ### 9.2 Arquitetura do aplicativo (MVVM)
 

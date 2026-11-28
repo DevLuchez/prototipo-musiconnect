@@ -1,0 +1,249 @@
+<mxfile host="Electron" agent="Claude Code">
+  <diagram id="arquitetura" name="Arquitetura">
+    <mxGraphModel dx="2942" dy="1519" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2000" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;shadow=0;" value="Sistemas externos chamados pelo app" vertex="1">
+          <mxGeometry height="320" width="502" x="1828" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="vps" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;container=0;collapsible=0;" value="&lt;b&gt;VPS Hostinger (Ubuntu 24.04)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="663" width="929" x="356" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;container=0;collapsible=0;" value="&lt;b&gt;Docker Compose&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(208, 97, 128); font-family: monospace; font-size: 11.7px; background-color: rgb(228, 204, 214);&quot;&gt;docker-compose.yml&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(208, 97, 128); font-family: monospace; font-size: 11.7px; background-color: rgb(228, 204, 214);&quot;&gt;&lt;span style=&quot;color: rgb(208, 97, 128); background-color: rgb(228, 204, 214);&quot;&gt;docker-compose.prod.yml&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="563" width="854" x="394" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="externos" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;shadow=0;" value="Sistemas externos chamados pelo servidor" vertex="1">
+          <mxGeometry height="663" width="502" x="-177" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="gemini" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Google Gemini&lt;/b&gt;&lt;br&gt;Interpretação e enriquecimento (desc) de oportunidades&lt;br&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;back\app\services\llm_enricher.py&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="fontes" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Musical Chairs, WFIMC, CONCERTO, SCAR, FEMUSC&lt;/b&gt;&lt;br&gt;WebScraping&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;back\app\services\scrapers\&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="501" as="geometry" />
+        </mxCell>
+        <mxCell id="qlever" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;OpenStreetMap&lt;/b&gt;&lt;br&gt;&lt;div&gt;Fonte e&amp;nbsp;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(230, 230, 230), rgb(39, 39, 39));&quot;&gt;ETL&amp;nbsp;&lt;/b&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(230, 230, 230), rgb(39, 39, 39));&quot;&gt;de instituições (QLever):&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(52, 25, 36), rgb(228, 204, 214)); color: light-dark(rgb(232, 102, 138), rgb(208, 97, 128)); font-family: monospace; font-size: 11.7px; text-align: start;&quot;&gt;back\app\services\osm_etl.py&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(230, 230, 230), rgb(39, 39, 39));&quot;&gt;Localização de&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;instituições/&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(230, 230, 230), rgb(39, 39, 39));&quot;&gt;cidades das oportunidades (Nominatim):&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(rgb(52, 25, 36), rgb(228, 204, 214)); text-align: start; font-size: 11.7px; font-family: monospace; color: light-dark(rgb(232, 102, 138), rgb(208, 97, 128));&quot;&gt;back\app\services\institution_factory.py&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="587" as="geometry" />
+        </mxCell>
+        <mxCell id="resend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Resend&lt;/b&gt;&lt;br&gt;E-mails de cadastro e troca de senha&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;back\app\services\email_service.py&lt;/span&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="759" as="geometry" />
+        </mxCell>
+        <mxCell id="fcm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Firebase FCM&lt;/b&gt;&lt;div&gt;Obtém token do dispositivo:&amp;nbsp;&lt;span style=&quot;background-color: light-dark(rgb(52, 25, 36), rgb(228, 204, 214)); color: light-dark(rgb(232, 102, 138), rgb(208, 97, 128)); font-family: monospace; font-size: 11.7px; text-align: start;&quot;&gt;front\lib\core\push_notifications.dart&lt;/span&gt;&lt;br&gt;Notificações de novas op., prazo de favoritas e aviso de versão nova:&amp;nbsp;&lt;span style=&quot;background-color: light-dark(rgb(52, 25, 36), rgb(228, 204, 214)); color: light-dark(rgb(232, 102, 138), rgb(208, 97, 128)); font-family: monospace; font-size: 11.7px; text-align: start;&quot;&gt;back\app\services\notifications.py&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="844" as="geometry" />
+        </mxCell>
+        <mxCell id="github" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;GitHub&lt;/b&gt;&lt;br&gt;Releases + download do APK&lt;br&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;back\app\routers\app_version.py&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="usuario" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Usuário&lt;/b&gt;&lt;br&gt;(visitante ou cadastrado)" vertex="1">
+          <mxGeometry height="89" width="201" x="1002" y="751" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;App&lt;/b&gt;&lt;br&gt;(Flutter/MVVM)&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;front\lib\&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="89" width="178" x="1390" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="e-app-caddy" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="caddy" value="HTTPS/JSON">
+          <mxGeometry relative="1" x="-0.6291" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1434.5" y="36" />
+              <mxPoint x="967.5" y="36" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-api-ext" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="resend" value="">
+          <mxGeometry relative="1" x="-0.5034" as="geometry">
+            <Array as="points">
+              <mxPoint x="-226.3" y="292" />
+              <mxPoint x="-226.3" y="796" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-user-site" edge="1" parent="1" source="usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.788;entryY=1.043;entryDx=0;entryDy=0;entryPerimeter=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="caddy" value="Acessa musiconnect.app.br (site e links dos e-mails)">
+          <mxGeometry relative="1" x="-0.7976" y="5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ext-user-apk" edge="1" parent="1" source="github" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="usuario" value="">
+          <mxGeometry relative="1" x="0.2961" as="geometry">
+            <mxPoint x="305" y="926" as="sourcePoint" />
+            <mxPoint x="1102.5" y="799" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-11" connectable="0" parent="e-ext-user-apk" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=14;fontColor=light-dark(#E6E6E6,#FFFFFF);labelBorderColor=none;labelBackgroundColor=none;rounded=0;" value="Instala o APK (GitHub Releases)" vertex="1">
+          <mxGeometry relative="1" x="0.3574" y="-1" as="geometry">
+            <mxPoint x="-388" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ext-user-email" edge="1" parent="1" source="resend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="usuario" value="Emails (Resend)">
+          <mxGeometry relative="1" x="-0.4701" y="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="611.92" y="910.8" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-user-app" edge="1" parent="1" source="usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="app" value="Abre e navega">
+          <mxGeometry relative="1" x="-0.5798" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-fb-app" edge="1" parent="1" source="KBjaen6_NsEfmmg6dGgq-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=none;endFill=0;endSize=5;entryX=0.69;entryY=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="app" value="Métricas (FA&amp;amp;C)">
+          <mxGeometry relative="1" x="-0.2949" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1729" y="172.5" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-app-maps" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.25;exitDx=0;exitDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="KBjaen6_NsEfmmg6dGgq-7" value="Mapa interativo (Maps)">
+          <mxGeometry relative="1" x="0.0043" y="7" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1776" y="456.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-19" edge="1" parent="1" source="fcm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="app" value="">
+          <mxGeometry relative="1" x="-0.6787" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="580" y="1061" as="sourcePoint" />
+            <mxPoint x="1045" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-20" connectable="0" parent="KBjaen6_NsEfmmg6dGgq-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=14;fontColor=light-dark(#E6E6E6,#FFFFFF);labelBorderColor=none;labelBackgroundColor=none;rounded=0;" value="Notificações (FCM)" vertex="1">
+          <mxGeometry relative="1" x="-0.3777" as="geometry">
+            <mxPoint x="-307" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-28" parent="1" style="text;whiteSpace=wrap;fontStyle=2;rounded=0;" value="Firewall ufw: 22/80/443" vertex="1">
+          <mxGeometry height="31" width="135" x="1150" y="602" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-21" connectable="0" parent="1" style="group;rounded=0;" value="" vertex="1">
+          <mxGeometry height="112" width="469" x="733" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="caddy" parent="KBjaen6_NsEfmmg6dGgq-21" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;" value="&lt;b&gt;Caddy (Servidor web)&lt;/b&gt;&lt;br&gt;(proxy reverso + HTTPS)&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; background-color: rgb(52, 25, 36);&quot;&gt;deploy\Caddyfile&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="112" width="469" as="geometry" />
+        </mxCell>
+        <mxCell id="site" parent="KBjaen6_NsEfmmg6dGgq-21" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Site&lt;/b&gt;&lt;br&gt;musiconnect.app.br&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;deploy\site\index.html&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="178" x="279" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-22" connectable="0" parent="1" style="group;rounded=0;" value="" vertex="1">
+          <mxGeometry height="112" width="558" x="477" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="KBjaen6_NsEfmmg6dGgq-22" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;" value="&lt;b&gt;API REST (FastAPI)&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; background-color: rgb(52, 25, 36);&quot;&gt;back\app\main.py&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; background-color: rgb(52, 25, 36);&quot;&gt;&lt;span style=&quot;color: rgb(232, 102, 138); background-color: rgb(52, 25, 36);&quot;&gt;back\app\routers\&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="112" width="558" as="geometry" />
+        </mxCell>
+        <mxCell id="agendador" parent="KBjaen6_NsEfmmg6dGgq-22" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Agendador&lt;br&gt;&lt;/b&gt;ETL 00h · scrapers 06h · notificações 09h&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;back\app\scheduler.py&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="89" width="323" x="223" y="11" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-49" edge="1" parent="KBjaen6_NsEfmmg6dGgq-22" source="agendador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" value="">
+          <mxGeometry relative="1" x="-0.8988" as="geometry">
+            <Array as="points">
+              <mxPoint x="-669.3" y="77.8" />
+              <mxPoint x="-669.3" y="356.3" />
+            </Array>
+            <mxPoint x="223" y="74" as="sourcePoint" />
+            <mxPoint x="-634" y="356.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-caddy-api" edge="1" parent="1" source="caddy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.219;entryY=0;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="api" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-1" connectable="0" parent="e-caddy-api" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fillColor=none;fontSize=14;fontColor=light-dark(#E6E6E6,#FFFFFF);labelBorderColor=none;labelBackgroundColor=none;rounded=0;" value="api.musiconnect.app.br&lt;div&gt;Links dos e-mails (&lt;i&gt;/confirmar, /redefinir-senha&lt;/i&gt;)&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2554" y="-4" as="geometry">
+            <mxPoint x="-27" y="33" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-api-db" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="banco" value="Query (SQL)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="banco" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;" value="&lt;b&gt;Banco de Dados&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;tabelas:&amp;nbsp;&lt;span style=&quot;background-color: rgb(52, 25, 36); color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px;&quot;&gt;back\app\models.py&lt;/span&gt;&lt;/div&gt;&lt;div&gt;conexão:&amp;nbsp;&lt;span style=&quot;background-color: rgb(52, 25, 36); color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px;&quot;&gt;&lt;/span&gt;&lt;span style=&quot;background-color: rgb(52, 25, 36); color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px;&quot;&gt;database.py&lt;/span&gt;&lt;/div&gt;&lt;div&gt;migração (alter):&amp;nbsp;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; background-color: rgb(52, 25, 36);&quot;&gt;migrations&lt;/span&gt;&lt;span style=&quot;background-color: rgb(52, 25, 36); color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px;&quot;&gt;.py&lt;/span&gt;&lt;span style=&quot;background-color: rgb(52, 25, 36); color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px;&quot;&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="112" width="558" x="477" y="453" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;rounded=0;" value="&lt;b&gt;PostgreSQL 16 + PostGIS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="108" width="223" x="756" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;MusicBrainz + Wikidata&lt;/b&gt;&lt;div&gt;Validação das instituições&lt;br&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;back\app\services\musicbrainz_validator.py back\app\services\wikidata_validator.py&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="-157" y="673" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Firebase Analytics &amp;amp; Crashlytics&lt;/b&gt;&lt;br&gt;Métricas de usabilidade e de falhas&lt;br&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;front\lib\core\monitoring.dart&lt;/span&gt;&lt;i&gt;&lt;br&gt;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="1848" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Google Maps&lt;/b&gt;&lt;div&gt;Mapa interativo&lt;br&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;front\lib\presentation\screens\map_explorer_screen.dart&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="1848" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F1419;strokeColor=#4A5563;fontColor=#E6E6E6;fontSize=14;" value="&lt;b&gt;Geonames (API pública)&lt;/b&gt;&lt;div&gt;Localidades p/ cadastro e edição de perfil&lt;br&gt;&lt;span style=&quot;color: rgb(232, 102, 138); font-family: monospace; font-size: 11.7px; text-align: start; background-color: rgb(52, 25, 36);&quot;&gt;front\lib\data\services\geo_service.dart&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="462" x="1848" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-40" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="KBjaen6_NsEfmmg6dGgq-8" value="Lista de localidades (Geonames)">
+          <mxGeometry relative="1" x="-0.0024" y="4" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1639" y="469" as="sourcePoint" />
+            <mxPoint x="2031" y="431" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-42" edge="1" parent="1" source="fcm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=none;endFill=0;endSize=5;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;startArrow=block;startFill=1;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="app" value="">
+          <mxGeometry relative="1" x="-0.6787" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1318" y="1262" as="sourcePoint" />
+            <mxPoint x="2537" y="875" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-43" connectable="0" parent="KBjaen6_NsEfmmg6dGgq-42" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=14;fontColor=light-dark(#E6E6E6,#FFFFFF);labelBorderColor=none;labelBackgroundColor=none;rounded=0;" value="Obtém token para envio de notificações" vertex="1">
+          <mxGeometry relative="1" x="-0.3777" as="geometry">
+            <mxPoint x="551" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-45" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="github" value="HTTPS (sob demanda)">
+          <mxGeometry relative="1" x="-0.1839" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="-226.3" y="292" />
+              <mxPoint x="-226.3" y="967" />
+            </Array>
+            <mxPoint x="295.29999999999995" y="263" as="sourcePoint" />
+            <mxPoint x="-338.70000000000005" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-47" edge="1" parent="1" source="agendador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="gemini" value="">
+          <mxGeometry relative="1" x="-0.5494" as="geometry">
+            <Array as="points">
+              <mxPoint x="-192.2" y="341.8" />
+              <mxPoint x="-192.2" y="453" />
+            </Array>
+            <mxPoint x="1052.3" y="289" as="sourcePoint" />
+            <mxPoint x="418.29999999999995" y="781" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-48" edge="1" parent="1" source="agendador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="fontes" value="">
+          <mxGeometry relative="1" x="-0.8914" as="geometry">
+            <Array as="points">
+              <mxPoint x="-192.3" y="341.8" />
+              <mxPoint x="-192.3" y="538" />
+            </Array>
+            <mxPoint x="1504.2" y="387.2" as="sourcePoint" />
+            <mxPoint x="647.2" y="486.2" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-50" edge="1" parent="1" source="agendador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="KBjaen6_NsEfmmg6dGgq-35" value="">
+          <mxGeometry relative="1" x="-0.9059" as="geometry">
+            <Array as="points">
+              <mxPoint x="-192.4" y="341.8" />
+              <mxPoint x="-192.4" y="710" />
+            </Array>
+            <mxPoint x="710" y="352" as="sourcePoint" />
+            <mxPoint x="-147" y="630.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-51" edge="1" parent="1" source="agendador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#AAB4C3;strokeWidth=2;fontColor=light-dark(#E6E6E6,#FFFFFF);fontSize=14;labelBackgroundColor=none;endArrow=block;endFill=1;endSize=5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;textShadow=0;labelBorderColor=none;convertToSvg=0;" target="fcm" value="">
+          <mxGeometry relative="1" x="-0.9168" as="geometry">
+            <Array as="points">
+              <mxPoint x="-192.2" y="341.8" />
+              <mxPoint x="-192.2" y="881" />
+            </Array>
+            <mxPoint x="694.71" y="339.29" as="sourcePoint" />
+            <mxPoint x="-147" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KBjaen6_NsEfmmg6dGgq-52" connectable="0" parent="KBjaen6_NsEfmmg6dGgq-51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=14;fontColor=light-dark(#E6E6E6,#FFFFFF);labelBorderColor=none;labelBackgroundColor=none;rounded=0;" value="HTTPS (automático)" vertex="1">
+          <mxGeometry relative="1" x="-0.1205" y="-1" as="geometry">
+            <mxPoint x="25" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
