@@ -1070,14 +1070,14 @@ Em segurança, destacam-se:
 
 ### 16.1 Resultados
 
-O MusiConnect está em produção, com o aplicativo Android disponível para download em [musiconnect.app.br](https://musiconnect.app.br) (em breve, também no Google Play) e a API pública em funcionamento contínuo. Em 25/11/2026, o sistema apresentava os seguintes resultados (os indicadores de uso, estabilidade e disponibilidade são de 23/11/2026):
+O MusiConnect está em produção, com o aplicativo Android disponível para download em [musiconnect.app.br](https://musiconnect.app.br) (em breve, também no Google Play) e a API pública em funcionamento contínuo. Em 03/12/2026, o sistema apresentava os seguintes resultados (os indicadores de uso, estabilidade e disponibilidade são de 23/11/2026):
 
 | Indicador | Resultado |
 |---|---|
-| Oportunidades abertas | 484, sendo 240 audições, 132 competições, 94 cursos e 18 vagas de emprego |
-| Abrangência das oportunidades | 41 países e 226 cidades, com 43 instrumentos distintos; 21 oportunidades no Brasil |
-| Fontes de oportunidades | 5, coletadas diariamente: Musical Chairs (396), WFIMC (64), Revista CONCERTO (17), SCAR (7) e FEMUSC (nenhuma aberta no momento) |
-| Instituições no mapa | 82.654 instituições musicais, das quais 34 com oportunidades abertas |
+| Oportunidades abertas | 471, sendo 238 audições, 126 competições, 89 cursos e 18 vagas de emprego |
+| Abrangência das oportunidades | 41 países e 221 cidades, com 42 instrumentos distintos; 20 oportunidades no Brasil |
+| Fontes de oportunidades | 5, coletadas diariamente: Musical Chairs (390), WFIMC (58), Revista CONCERTO (16), SCAR (7) e FEMUSC (nenhuma aberta no momento) |
+| Instituições no mapa | 82.658 instituições musicais, das quais 32 com oportunidades abertas |
 | Atualização dos dados | Automática e diária: mapa às 00h, oportunidades às 06h e notificações às 09h, sem intervenção manual |
 | Versões publicadas | 12 versões do aplicativo (v1.0.0 a v1.2.9) |
 | Uso do aplicativo | 24 instalações ativas nos últimos 30 dias, incluindo as de teste da desenvolvedora e o modo visitante (Firebase Analytics, que contabiliza aparelhos, e não contas), com tempo médio de uso de 19 minutos por usuário e 86 aberturas de detalhes de oportunidades |
