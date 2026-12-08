@@ -8,7 +8,9 @@ remetente de teste onboarding@resend.dev, o Resend só entrega para o
 e-mail da própria conta.
 """
 
+import html as html_lib
 import logging
+from datetime import datetime
 
 import httpx
 
@@ -134,4 +136,55 @@ async def send_password_reset_email(*, to_email: str, token: str) -> bool:
     """
     return await _send_email(
         to_email=to_email, subject="Redefinir sua senha — MusiConnect", html=html
+    )
+
+
+_MAX_ALERT_ERRORS = 20
+
+
+async def send_job_failure_email(
+    *,
+    to_email: str,
+    job_name: str,
+    started_at: datetime,
+    finished_at: datetime,
+    errors: list[dict],
+) -> bool:
+    """Alerta para a desenvolvedora: uma rotina do agendador registrou
+    erros (ver app/services/job_alerts.py). Lista até 20 erros; o restante
+    fica no log do servidor."""
+    items = []
+    for err in errors[:_MAX_ALERT_ERRORS]:
+        where = (
+            f'<br><span style="color:#888;font-size:12px;">{html_lib.escape(err["where"])}</span>'
+            if err.get("where") else ""
+        )
+        items.append(
+            f'<li style="margin-bottom:10px;">'
+            f'<code style="color:#888;">{html_lib.escape(err["time"])} · '
+            f'{html_lib.escape(err["source"])}</code><br>'
+            f'{html_lib.escape(err["message"])}{where}</li>'
+        )
+    hidden = len(errors) - _MAX_ALERT_ERRORS
+    if hidden > 0:
+        items.append(f"<li>… e mais {hidden} erro(s) no log.</li>")
+
+    html = f"""
+    <div style="font-family: sans-serif; max-width: 640px; margin: 0 auto;">
+      <h2 style="color:#DF2881;margin:0 0 8px;">Falha em: {html_lib.escape(job_name)}</h2>
+      <p style="margin:0 0 16px;color:#555;">
+        Execução de {started_at:%d/%m/%Y} das {started_at:%H:%M} às {finished_at:%H:%M}
+        (horário de Brasília) — {len(errors)} erro(s).
+      </p>
+      <ul style="padding-left:20px;">{"".join(items)}</ul>
+      <p style="color:#888;font-size:12px;">
+        Log completo no servidor:<br>
+        <code>cd /opt/musiconnect &amp;&amp; docker compose logs api --since 24h | grep -E "ERROR|Erro"</code>
+      </p>
+    </div>
+    """
+    return await _send_email(
+        to_email=to_email,
+        subject=f"[MusiConnect] Falha: {job_name}",
+        html=html,
     )

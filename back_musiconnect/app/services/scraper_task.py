@@ -22,6 +22,7 @@ from app.services.scrapers.wordpress_scraper import (
 from app.services.llm_enricher import enrich_opportunities
 from app.services.institution_resolver import resolve_opportunity_institutions
 from app.services.favorites_cleanup import cleanup_favorite_opportunities
+from app.services.job_alerts import alert_on_failure
 
 logger = logging.getLogger("scheduler.scrapers")
 
@@ -35,6 +36,7 @@ async def _upsert_raw(records: list[dict]) -> int:
     return _upsert_opportunities(records)
 
 
+@alert_on_failure("Coleta de oportunidades (scrapers + Gemini + mapa)")
 async def run_all_scrapers() -> None:
     """
     Roda as quatro etapas da coleta. Captura todas as exceções para que uma

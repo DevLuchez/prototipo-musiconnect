@@ -9,10 +9,12 @@ import logging
 from app.services.osm_etl import run_etl
 from app.services.musicbrainz_validator import run_musicbrainz_validation
 from app.services.wikidata_validator import run_wikidata_validation
+from app.services.job_alerts import alert_on_failure
 
 logger = logging.getLogger("scheduler.etl")
 
 
+@alert_on_failure("ETL das instituições (OSM + MusicBrainz + Wikidata)")
 async def run_full_etl() -> None:
     """
     Executa o pipeline ETL completo:

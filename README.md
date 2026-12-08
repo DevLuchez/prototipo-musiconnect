@@ -743,6 +743,7 @@ Algumas características do pipeline asseguram a sua robustez:
 
 - **Reprocessamento mínimo:** apenas os editais novos ou cujo texto foi alterado são enviados ao Gemini, o que mantém o consumo dentro da cota gratuita; quando a cota do modelo principal se esgota, o sistema passa automaticamente para um modelo alternativo.
 - **Tolerância a falhas das fontes:** se uma página estiver fora do ar ou vier vazia, nenhuma oportunidade daquela fonte é removida.
+- **Alerta de falhas:** se alguma das três rotinas registrar um erro, a desenvolvedora recebe, ao final da execução, um único e-mail com a lista dos erros, enviado pelo Resend ([job_alerts.py](back_musiconnect/app/services/job_alerts.py)). Avisos esperados, como uma fonte temporariamente fora do ar ou a cota diária do Gemini esgotada, não geram alerta.
 - **Filtragem na exibição:** a API exibe apenas oportunidades abertas, com prazo vigente e confiança de extração de pelo menos 80%, de modo que interpretações incertas não chegam ao usuário.
 
 ---
@@ -1045,6 +1046,7 @@ Em segurança, destacam-se:
 | UptimeRobot | Disponibilidade da API e do site, verificada a cada 5 minutos, com alerta por e-mail em caso de queda |
 | Painel da Hostinger | Uso de CPU, memória, disco e tráfego do servidor |
 | Resend | Entrega dos e-mails de confirmação de cadastro e de redefinição de senha |
+| Alerta das rotinas diárias | Erros no ETL, na coleta de oportunidades ou nas notificações, com e-mail para a desenvolvedora ao final da rotina (Resend) |
 | Logs dos contêineres | Execução das rotinas diárias (coleta, interpretação pela IA, atualização do mapa e notificações), com registro de erros e de editais descartados |
 
 <table>
@@ -1247,6 +1249,7 @@ O backend é executado em um servidor Linux (em produção, Ubuntu 24.04 em um V
    | `GEMINI_API_KEY` | Chave da API do Gemini (interpretação dos editais) |
    | `RESEND_API_KEY` e `RESEND_FROM_EMAIL` | Envio dos e-mails de confirmação e de redefinição de senha |
    | `ADMIN_API_KEY` | Chave das rotas de administração (vazia, as rotas ficam bloqueadas) |
+   | `ALERT_EMAIL` | E-mail que recebe o alerta de falha nas rotinas diárias (vazio, nenhum alerta é enviado) |
 
 5. **Subir os serviços:**
 

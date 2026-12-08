@@ -17,6 +17,7 @@ from app.config import settings
 from app.database import SessionLocal
 from app.models import DeviceToken, FavoriteOpportunity, NotificationLog, Opportunity, User
 from app.routers.app_version import is_older, latest_version
+from app.services.job_alerts import alert_on_failure
 from app.routers.opportunities import _apply_filters, _only_open
 from app.services.matching import (
     HIGH_MATCH_THRESHOLD,
@@ -283,6 +284,7 @@ def send_daily_notifications(sender: Optional[Sender] = None, today: Optional[da
         db.close()
 
 
+@alert_on_failure("Notificações do dia (FCM)")
 async def run_daily_notifications() -> dict:
     """Job do agendador (09h)."""
     logger.info("[Notificações] Montando as notificações do dia...")

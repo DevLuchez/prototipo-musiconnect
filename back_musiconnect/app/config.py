@@ -25,6 +25,11 @@ class Settings(BaseSettings):
     resend_api_key: Optional[str] = None
     resend_from_email: str = "nao-responda@musiconnect.app.br"
 
+    # Alerta de falha nas rotinas do agendador (ETL, coleta, notificações):
+    # se alguma registrar erro, sai um e-mail para este endereço (só no
+    # servidor). Vazio = sem alerta (app/services/job_alerts.py).
+    alert_email: Optional[str] = None
+
     # Chave das rotas de administração (disparo manual de scraper/LLM/ETL
     # e status do agendador) — enviada no header X-Admin-Key. Sem ela
     # configurada, essas rotas ficam sempre bloqueadas. repr=False: não
