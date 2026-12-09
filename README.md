@@ -233,7 +233,7 @@ No entanto, nenhuma das plataformas analisadas reúne, em um único aplicativo g
 
 Em pouco mais de um minuto, o vídeo mostra visualmente as principais funcionalidades do app: as oportunidades, o Matcher, o mapa de instituições e o acesso com conta ou como visitante.
 
-https://github.com/user-attachments/assets/23c0d4ca-ca1a-48c5-83b2-2c073c9fca04
+https://github.com/user-attachments/assets/cbaee3e3-4cee-4814-916c-ab68db1c1575
 
 Para ver o passo a passo completo de uso, há também a demonstração do aplicativo em funcionamento, no ambiente de produção (11 min): [MusiConnect — Demonstração do aplicativo](https://youtu.be/NZR6LDNfiSg)
 
