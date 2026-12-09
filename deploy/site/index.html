@@ -233,28 +233,12 @@
     .dots button[aria-current="true"] { width: 28px; background: var(--pink); }
 
     /* Vídeo */
-    .video {
-      position: relative; display: grid; place-items: center; margin-top: 40px; min-height: 420px;
-      border-radius: 28px; overflow: hidden; text-decoration: none;
-      background: radial-gradient(700px 400px at 70% 30%, #5B2A86 0%, #1E1B2E 60%, #14121D 100%);
-      box-shadow: 0 30px 60px rgba(194, 24, 91, .18);
+    .demo {
+      display: block; width: 100%; height: auto; margin-top: 40px; border-radius: 28px;
+      background: var(--bg); box-shadow: 0 30px 60px rgba(124, 58, 237, .14);
     }
-    .video-phones { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 28px; opacity: .55; }
-    .video-phones img { width: 190px; border-radius: 22px; border: 6px solid #2B2838; }
-    .video-phones img:nth-child(2) { transform: translateY(-24px); }
-    .play {
-      position: relative; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--pink), var(--pink-2)); box-shadow: 0 0 0 14px rgba(223, 40, 129, .25);
-      transition: transform .15s ease;
-    }
-    .video:hover .play { transform: scale(1.06); }
-    .play svg { width: 34px; height: 34px; color: #fff; margin-left: 4px; }
-    .video-bar {
-      position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px;
-      padding: 18px 24px; color: #fff; font-size: 14px; font-weight: 700;
-      background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent);
-    }
-    .pill { background: rgba(255, 255, 255, .16); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+    .video-more { max-width: 640px; margin: 28px auto 0; color: var(--muted); }
+    .video-more a { font-weight: 700; }
 
     /* Feito com a SCAR */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
@@ -436,10 +420,8 @@
       .stats-note { text-align: center; }
       .card { padding: 24px; }
       .split-head { flex-direction: column; align-items: flex-start; }
-      .video { min-height: 300px; border-radius: 22px; }
-      .video-phones img { width: 120px; border-width: 4px; border-radius: 16px; }
-      .video-phones img:nth-child(3) { display: none; }
-      .video-bar { flex-direction: column; gap: 6px; padding: 14px 18px; }
+      .demo { border-radius: 16px; }
+      .video-more { margin-top: 20px; }
       .grid-2 { grid-template-columns: 1fr; }
       .testimonial blockquote { padding: 72px 24px 64px; }
       .testimonial blockquote::after { left: 36px; }
@@ -479,7 +461,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn, .play { transition: none; }
+      .btn { transition: none; }
     }
   </style>
 </head>
@@ -645,16 +627,9 @@
       <div class="wrap center">
         <span class="eyebrow">Vídeo de demonstração</span>
         <h2 class="section-title">Veja o MusiConnect em ação</h2>
-        <p class="lead">Um tour completo pelo app: cadastro, match, mapa, favoritos e notificações, com capítulos para ir direto ao que interessa.</p>
-        <a class="video" href="https://youtu.be/NZR6LDNfiSg" target="_blank" rel="noopener" aria-label="Assistir à demonstração do MusiConnect no YouTube (11 minutos)">
-          <div class="video-phones" aria-hidden="true">
-            <img src="/img/app-inicio.webp" alt="" width="540" height="1040" loading="lazy">
-            <img src="/img/app-match.webp" alt="" width="540" height="1040" loading="lazy">
-            <img src="/img/app-mapa.webp" alt="" width="540" height="1040" loading="lazy">
-          </div>
-          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="video-bar"><span>Demonstração do aplicativo (11 min)</span><span><span class="pill">14 capítulos</span> <span class="pill">YouTube</span></span></span>
-        </a>
+        <p class="lead">Em pouco mais de um minuto: as oportunidades, o Matcher, o mapa de instituições e o acesso com conta ou como visitante.</p>
+        <video class="demo" src="/video/musiconnect-demo.mp4" poster="/img/video-demo-capa.webp" width="1920" height="1080" controls muted loop playsinline preload="metadata" aria-label="Demonstração do MusiConnect (1 minuto e 22 segundos, sem som)"></video>
+        <p class="video-more">Quer ver o passo a passo completo de uso do app? <a href="https://youtu.be/NZR6LDNfiSg" target="_blank" rel="noopener">Assista à demonstração completa no YouTube (11 min)</a>, com capítulos para ir direto ao que interessa.</p>
       </div>
     </section>
 
