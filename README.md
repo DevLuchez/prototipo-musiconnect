@@ -231,9 +231,13 @@ No entanto, nenhuma das plataformas analisadas reúne, em um único aplicativo g
 
 ## 4. Vídeo da aplicação
 
-Demonstração do aplicativo em funcionamento, no ambiente de produção (11 min): [MusiConnect — Demonstração do aplicativo](https://youtu.be/NZR6LDNfiSg)
+Em pouco mais de um minuto, o vídeo mostra visualmente as principais funcionalidades do app: as oportunidades, o Matcher, o mapa de instituições e o acesso com conta ou como visitante.
 
-O vídeo segue o uso real do app: a instalação pelo site, a tela inicial, o mapa de instituições, o matcher de oportunidades, os favoritos, a política de privacidade e o modo visitante. O cadastro de uma nova conta, a confirmação de e-mail e a recuperação de senha ficam no final; quem quiser ver o fluxo na ordem do primeiro acesso pode começar por [8:37](https://youtu.be/NZR6LDNfiSg?t=517).
+https://github.com/user-attachments/assets/23c0d4ca-ca1a-48c5-83b2-2c073c9fca04
+
+Para ver o passo a passo completo de uso, há também a demonstração do aplicativo em funcionamento, no ambiente de produção (11 min): [MusiConnect — Demonstração do aplicativo](https://youtu.be/NZR6LDNfiSg)
+
+O vídeo completo segue o uso real do app: a instalação pelo site, a tela inicial, o mapa de instituições, o matcher de oportunidades, os favoritos, a política de privacidade e o modo visitante. O cadastro de uma nova conta, a confirmação de e-mail e a recuperação de senha ficam no final; quem quiser ver o fluxo na ordem do primeiro acesso pode começar por [8:37](https://youtu.be/NZR6LDNfiSg?t=517).
 
 | Tempo | Capítulo |
 |---|---|
