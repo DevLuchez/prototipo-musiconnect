@@ -159,28 +159,28 @@ O aplicativo é organizado em quatro abas principais — **Início**, **Mapa**, 
 
 <table>
   <tr>
-    <td align="center"><img src="docs/img/telas/comum/boas-vindas.jpg" width="180" alt="Tela de boas-vindas"><br><sub>Boas-vindas</sub></td>
-    <td align="center"><img src="docs/img/telas/comum/cadastro-1-interesses.jpg" width="180" alt="Primeira etapa do cadastro"><br><sub>Cadastro (etapa 1 de 4)</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/inicio.jpg" width="180" alt="Início do usuário cadastrado"><br><sub>Início</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/mapa.jpg" width="180" alt="Mapa de instituições"><br><sub>Mapa</sub></td>
+    <td align="center"><img src="docs/img/telas/comum/boas-vindas.jpg" width="180" height="390" alt="Tela de boas-vindas"><br><sub>Boas-vindas</sub></td>
+    <td align="center"><img src="docs/img/telas/comum/cadastro-1-interesses.jpg" width="180" height="390" alt="Primeira etapa do cadastro"><br><sub>Cadastro (etapa 1 de 4)</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/inicio.jpg" width="180" height="390" alt="Início do usuário cadastrado"><br><sub>Início</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/mapa.jpg" width="180" height="390" alt="Mapa de instituições"><br><sub>Mapa</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/telas/cadastrado/mapa-instituicao.jpg" width="180" alt="Detalhe de uma instituição no mapa"><br><sub>Instituição no mapa</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/matcher-minhas-oportunidades.jpg" width="180" alt="Matcher, aba Minhas oportunidades"><br><sub>Matcher</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/detalhe-sobre-o-edital-1.jpg" width="180" alt="Detalhe da oportunidade, aba Sobre o Edital"><br><sub>Detalhe: Sobre o Edital</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/detalhe-matcher-1.jpg" width="180" alt="Detalhe da oportunidade, aba Matcher"><br><sub>Detalhe: Matcher</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/mapa-instituicao.jpg" width="180" height="390" alt="Detalhe de uma instituição no mapa"><br><sub>Instituição no mapa</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/matcher-minhas-oportunidades.jpg" width="180" height="390" alt="Matcher, aba Minhas oportunidades"><br><sub>Matcher</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/detalhe-sobre-o-edital-1.jpg" width="180" height="390" alt="Detalhe da oportunidade, aba Sobre o Edital"><br><sub>Detalhe: Sobre o Edital</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/detalhe-matcher-1.jpg" width="180" height="390" alt="Detalhe da oportunidade, aba Matcher"><br><sub>Detalhe: Matcher</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/telas/cadastrado/perfil.jpg" width="180" alt="Perfil do usuário"><br><sub>Perfil</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/favoritos-oportunidades.jpg" width="180" alt="Oportunidades favoritas"><br><sub>Favoritos</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/tutorial-passo-2.jpg" width="180" alt="Passo do tutorial guiado"><br><sub>Tutorial</sub></td>
-    <td align="center"><img src="docs/img/telas/cadastrado/notificacoes.jpg" width="180" alt="Notificações do MusiConnect no Android"><br><sub>Notificações</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/perfil.jpg" width="180" height="390" alt="Perfil do usuário"><br><sub>Perfil</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/favoritos-oportunidades.jpg" width="180" height="390" alt="Oportunidades favoritas"><br><sub>Favoritos</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/tutorial-passo-2.jpg" width="180" height="390" alt="Passo do tutorial guiado"><br><sub>Tutorial</sub></td>
+    <td align="center"><img src="docs/img/telas/cadastrado/notificacoes.jpg" width="180" height="390" alt="Notificações do MusiConnect no Android"><br><sub>Notificações</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/telas/visitante/inicio.jpg" width="180" alt="Início no modo visitante"><br><sub>Visitante: Início</sub></td>
-    <td align="center"><img src="docs/img/telas/visitante/matcher-todas-oportunidades.jpg" width="180" alt="Matcher no modo visitante"><br><sub>Visitante: Matcher</sub></td>
-    <td align="center"><img src="docs/img/telas/visitante/popup-favoritar.jpg" width="180" alt="Convite para criar conta ao favoritar"><br><sub>Visitante: favoritar</sub></td>
-    <td align="center"><img src="docs/img/telas/visitante/perfil.jpg" width="180" alt="Perfil no modo visitante"><br><sub>Visitante: Perfil</sub></td>
+    <td align="center"><img src="docs/img/telas/visitante/inicio.jpg" width="180" height="390" alt="Início no modo visitante"><br><sub>Visitante: Início</sub></td>
+    <td align="center"><img src="docs/img/telas/visitante/matcher-todas-oportunidades.jpg" width="180" height="390" alt="Matcher no modo visitante"><br><sub>Visitante: Matcher</sub></td>
+    <td align="center"><img src="docs/img/telas/visitante/popup-favoritar.jpg" width="180" height="390" alt="Convite para criar conta ao favoritar"><br><sub>Visitante: favoritar</sub></td>
+    <td align="center"><img src="docs/img/telas/visitante/perfil.jpg" width="180" height="390" alt="Perfil no modo visitante"><br><sub>Visitante: Perfil</sub></td>
   </tr>
 </table>
 
